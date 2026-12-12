@@ -98,7 +98,7 @@ import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12
 import { firebaseConfig, ADMIN_EMAIL } from "./config.js";
 import { VAPID_KEY } from "./push-config.js";
 
-const APP_VERSION = "2.3.1";   // release.js changes this line automatically
+const APP_VERSION = "2.3.2";   // release.js changes this line automatically
 const LIMITS = { reads: 50000, writes: 20000, deletes: 20000 };   // Firebase Spark daily limits
 const WARN = 0.7;
 const STATUSES = ["Pending", "In Progress", "On Hold", "Rework", "Completed", "Rejected"];
@@ -115,7 +115,7 @@ const DONE = ["Completed", "Rejected"];
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const secAuth = getAuth(initializeApp(firebaseConfig, "secondary"));   // used only to create users
-const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalAutoDetectLongPolling: true });   // helps behind company firewalls / proxies
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
